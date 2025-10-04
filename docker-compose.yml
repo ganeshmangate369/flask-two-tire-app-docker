@@ -1,0 +1,38 @@
+version: "3.8"
+
+
+services:
+  mysql:
+    image: mysql
+    container_name: mysql  
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: app-data  
+    ports: 
+      - "3306:3306"
+    volumes:
+      - storage:/var/lib/mysql
+    networks:
+      - two-tire
+    restart: always
+
+  flask:  
+    build: .
+    container_name: two-tire  
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DB: app-data
+    ports:
+      - "5000:5000"
+    volumes: 
+      - storage:/var/lib/mysql
+    networks:
+      - two-tire   
+    restart: always
+
+networks:
+  two-tire:
+volumes: 
+  storage:  
